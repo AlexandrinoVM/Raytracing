@@ -1,29 +1,36 @@
+#include <cmath>
 #include <iostream>
 #include <ostream>
-#define WIDTH 256
-#define HEIGHT 256
+#include "raylib.h"
+#define WIDTH 800
+#define HEIGHT 600
+
+
+void write_color(std::ostream& out,Vector3 color){
+            int ir = int(255.999 * color.x);
+            int ig = int(255.999 * color.y);
+            int ib = int(255.999 * color.z);
+            out << ir << ' ' << ig << ' ' << ib << '\n';
+}
+
 
 int main(){
 
-    std::cout << "P3\n"<< WIDTH << ' ' << HEIGHT << "\n255\n";
+    int image_widht = 256;
+    int image_height = 256;
 
+    std::cout << "P3\n" << image_widht << ' ' << image_height << "\n255\n";
 
-    for(int j = 0; j < HEIGHT; j++){
-        std::clog << "\nScanlines remainig " << (HEIGHT -j) << ' ' << std::flush;
-        for(int i = 0; i < WIDTH; i++){
-            auto r = double(i) / (WIDTH -1);
-            auto g = double(j) / (HEIGHT-1);
-            auto b = 0.0; 
-
-           int ir = int(255.999 * r);
-           int ig = int(255.999 * g);
-           int ib= int(255.999 * b);
-
-
-            std::cout << ir << ' ' << ig << ' ' << ib << "\n";
+    for(int i =0;i< image_height;i++){
+        for(int j =0;j< image_widht;j++){
+            Vector3 a;
+            a.x = double(j) / (image_widht-1); 
+            a.y = double(i)/ (image_height-1);
+            a.z = 0.0;
+            write_color(std::cout, a);
         }
+
     }
-    std::clog << "\rDone. \n";
 
     return 0;
 }
